@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.npz
+*.zip
+.keras_tmp/
+.DS_Store
+
+# Ficheiros locais do relatório para entrega no Moodle (não necessários no deploy da Web App)
+*.pdf
+*.docx
+relatorio_meta3.md
+anexo_iag_meta3.md
+gerar_documentos_meta3.py

@@ -1,0 +1,31 @@
+{
+  "img_size": 224,
+  "classes": [
+    "caesar_salad",
+    "chocolate_cake",
+    "french_fries",
+    "hamburger",
+    "ice_cream",
+    "lasagna",
+    "omelette",
+    "pizza",
+    "risotto",
+    "spaghetti_carbonara",
+    "steak",
+    "sushi"
+  ],
+  "nomes_legiveis": {
+    "caesar_salad": "Salada Caesar",
+    "chocolate_cake": "Bolo de Chocolate",
+    "french_fries": "Batatas Fritas",
+    "hamburger": "Hambúrguer",
+    "ice_cream": "Gelado",
+    "lasagna": "Lasanha",
+    "omelette": "Omelete",
+    "pizza": "Pizza",
+    "risotto": "Risoto",
+    "spaghetti_carbonara": "Esparguete à Carbonara",
+    "steak": "Bife (Steak)",
+    "sushi": "Sushi"
+  }
+}
