@@ -3,7 +3,7 @@
 Aplicação web em tempo real para classificação de 12 categorias gastronómicas do dataset **Food-101**, desenvolvida no âmbito da Fase III (*Transferência de Aprendizagem e Deployment*) da Unidade Curricular de **Inteligência Computacional** (ISEC — IPC).
 
 ## Link Público da Aplicação Web
-> 🔗 **Acesso Aberto:** *(Inserir aqui o link após publicar no Streamlit Community Cloud)*
+> 🔗 **Acesso Aberto:** https://tlimageclassifier.streamlit.app/
 
 ## Desempenho no Conjunto de Teste Independente (2.400 imagens)
 - **Arquitetura Base:** `EfficientNetB0` pré-treinada na ImageNet (`224×224×3`) + Fine-Tuning Controlado

@@ -86,26 +86,44 @@ with st.expander("📋 Ver as 12 classes suportadas e ficha técnica do modelo")
 if "historico" not in st.session_state:
     st.session_state["historico"] = []
 
-# Entrada de imagem: Ficheiro ou Câmara/Webcam
+# Entrada de imagem: Ficheiro ou Câmara/Webcam (deteta automaticamente a entrada mais recente)
 aba_upload, aba_camara = st.tabs(["📁 Carregar Ficheiro", "📷 Capturar via Câmara"])
-
-ficheiro_submetido = None
-origem = ""
 
 with aba_upload:
     up = st.file_uploader(
         "Escolhe uma imagem para classificar (podes trocar de imagem quantas vezes quiseres):",
         type=["jpg", "jpeg", "png", "webp"],
     )
-    if up is not None:
-        ficheiro_submetido = up
-        origem = f"Ficheiro ({up.name})"
 
 with aba_camara:
     cam = st.camera_input("Aponta a câmara para o prato e tira fotografia:")
-    if cam is not None:
-        ficheiro_submetido = cam
-        origem = "Câmara / Webcam"
+
+up_id = f"{up.name}_{up.size}" if up is not None else None
+cam_id = len(cam.getvalue()) if cam is not None else None
+
+if up_id != st.session_state.get("ultimo_up_id"):
+    st.session_state["ultimo_up_id"] = up_id
+    if up_id is not None:
+        st.session_state["fonte_ativa"] = "upload"
+
+if cam_id != st.session_state.get("ultimo_cam_id"):
+    st.session_state["ultimo_cam_id"] = cam_id
+    if cam_id is not None:
+        st.session_state["fonte_ativa"] = "camara"
+
+ficheiro_submetido = None
+origem = ""
+fonte = st.session_state.get("fonte_ativa")
+
+if fonte == "camara" and cam is not None:
+    ficheiro_submetido = cam
+    origem = "Câmara / Webcam"
+elif up is not None:
+    ficheiro_submetido = up
+    origem = f"Ficheiro ({up.name})"
+elif cam is not None:
+    ficheiro_submetido = cam
+    origem = "Câmara / Webcam"
 
 if ficheiro_submetido is not None:
     imagem = Image.open(ficheiro_submetido)
